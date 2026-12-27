@@ -48,7 +48,11 @@ class _HomePageState extends State<HomePage> {
           : ListView.builder(
               itemCount: _categories.length,
               itemBuilder: (context, index) {
-                return Text(_categories[index].name);
+                final category = _categories[index];
+                return ListTile(
+                  leading: Image.network(category.img, width: 60),
+                  title: Text(category.name),
+                );
               },
             ),
     );

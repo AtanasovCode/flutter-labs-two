@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import '../model/category_model.dart';
+import '../widgets/category_card.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -48,11 +49,7 @@ class _HomePageState extends State<HomePage> {
           : ListView.builder(
               itemCount: _categories.length,
               itemBuilder: (context, index) {
-                final category = _categories[index];
-                return ListTile(
-                  leading: Image.network(category.img, width: 60),
-                  title: Text(category.name),
-                );
+                return CategoryCard(category: _categories[index]);
               },
             ),
     );

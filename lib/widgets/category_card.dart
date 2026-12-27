@@ -1,0 +1,23 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../model/category_model.dart';
+
+class CategoryCard extends StatelessWidget {
+  final Category category;
+
+  const CategoryCard({super.key, required this.category});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: ListTile(
+          leading: Image.network(category.img, width: 105),
+          title: Text(category.name),
+        ),
+      ),
+    );
+  }
+}

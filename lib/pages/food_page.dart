@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
+import '../model/food_model.dart';
+
 class FoodPage extends StatefulWidget {
   final String categoryName;
 
@@ -13,7 +15,7 @@ class FoodPage extends StatefulWidget {
 }
 
 class _FoodPageState extends State<FoodPage> {
-  late Future<List<dynamic>> _foods;
+  late Future<List<Food>> _foods;
 
   @override
   void initState() {
@@ -21,7 +23,7 @@ class _FoodPageState extends State<FoodPage> {
     _foods = fetchFoods();
   }
 
-  Future<List<dynamic>> fetchFoods() async {
+  Future<List<Food>> fetchFoods() async {
     final url = Uri.https(
       'www.themealdb.com',
       '/api/json/v1/1/filter.php',
@@ -34,14 +36,18 @@ class _FoodPageState extends State<FoodPage> {
     }
 
     final data = jsonDecode(response.body) as Map<String, dynamic>;
-    return data['meals'] as List<dynamic>? ?? [];
+    final meals = data['meals'] as List<dynamic>? ?? [];
+
+    return meals
+        .map((meal) => Food.fromJson(meal as Map<String, dynamic>))
+        .toList();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(widget.categoryName)),
-      body: FutureBuilder<List<dynamic>>(
+      body: FutureBuilder<List<Food>>(
         future: _foods,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
@@ -55,7 +61,7 @@ class _FoodPageState extends State<FoodPage> {
           return ListView.builder(
             itemCount: foods.length,
             itemBuilder: (context, index) =>
-                ListTile(title: Text(foods[index]['strMeal'])),
+                ListTile(title: Text(foods[index].name)),
           );
         },
       ),

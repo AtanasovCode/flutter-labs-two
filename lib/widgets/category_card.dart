@@ -18,7 +18,7 @@ class CategoryCard extends StatelessWidget {
             context,
             MaterialPageRoute(
               builder: (context) => FoodPage(
-                categoryId: category.id,
+                categoryName: category.name,
               )
             )
           );

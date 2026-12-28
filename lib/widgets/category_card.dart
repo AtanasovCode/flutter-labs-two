@@ -7,15 +7,16 @@ class CategoryCard extends StatelessWidget {
 
   const CategoryCard({super.key, required this.category});
 
-  @override
+  @override 
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(8),
         child: ListTile(
-          leading: Image.network(category.img, width: 105),
+          leading: Image.network(category.img, width: 80),
           title: Text(category.name),
+          subtitle: Text(category.description),
         ),
       ),
     );

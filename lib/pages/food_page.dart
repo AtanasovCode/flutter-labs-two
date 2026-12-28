@@ -24,11 +24,9 @@ class _FoodPageState extends State<FoodPage> {
   }
 
   Future<List<Food>> fetchFoods() async {
-    final url = Uri.https(
-      'www.themealdb.com',
-      '/api/json/v1/1/filter.php',
-      {'c': widget.categoryName},
-    );
+    final url = Uri.https('www.themealdb.com', '/api/json/v1/1/filter.php', {
+      'c': widget.categoryName,
+    });
     final response = await http.get(url);
 
     if (response.statusCode != 200) {
@@ -69,16 +67,24 @@ class _FoodPageState extends State<FoodPage> {
             itemCount: foods.length,
             itemBuilder: (context, index) {
               return Card(
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Text(
-                      foods[index].name,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Image.network(
+                        foods[index].img,
+                        fit: BoxFit.cover
+                      )
                     ),
-                  ),
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Text(
+                        foods[index].name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ],
                 ),
               );
             },

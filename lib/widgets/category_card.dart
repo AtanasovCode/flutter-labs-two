@@ -16,7 +16,12 @@ class CategoryCard extends StatelessWidget {
         child: ListTile(
           leading: Image.network(category.img, width: 80),
           title: Text(category.name),
-          subtitle: Text(category.description),
+          subtitle: Text(
+            category.description,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: const Color.fromARGB(255, 157, 152, 152))
+            ),
         ),
       ),
     );

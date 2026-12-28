@@ -58,10 +58,30 @@ class _FoodPageState extends State<FoodPage> {
           }
 
           final foods = snapshot.data!;
-          return ListView.builder(
+          return GridView.builder(
+            padding: const EdgeInsets.all(12),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 2,
+            ),
             itemCount: foods.length,
-            itemBuilder: (context, index) =>
-                ListTile(title: Text(foods[index].name)),
+            itemBuilder: (context, index) {
+              return Card(
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(
+                      foods[index].name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              );
+            },
           );
         },
       ),

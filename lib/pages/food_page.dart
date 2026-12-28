@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import "./recipe_page.dart";
 
 import '../model/food_model.dart';
 
@@ -67,24 +68,36 @@ class _FoodPageState extends State<FoodPage> {
             itemCount: foods.length,
             itemBuilder: (context, index) {
               return Card(
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Image.network(
-                        foods[index].img,
-                        fit: BoxFit.cover
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => RecipePage(
+                          mealId: foods[index].id,
+                        )
                       )
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Text(
-                        foods[index].name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
+                    );
+                  },
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Image.network(
+                          foods[index].img,
+                          fit: BoxFit.cover
+                        )
                       ),
-                    ),
-                  ],
+                      Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Text(
+                          foods[index].name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
